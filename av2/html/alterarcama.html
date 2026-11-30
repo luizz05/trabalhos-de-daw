@@ -5,16 +5,14 @@
 <title>Alterar Camas</title>
 </head>
 <body>
-
 <h1><center>Alterar Camas</center></h1>
 
 <form id="formulario">
-
 ID da Cama:
 <input type="number" id="id"><br>
-
 ID do Quarto:
 <input type="number" id="id_quarto"><br>
+
 Banheiro:
 <select id="banheiro">
 <option>Sim</option>
@@ -34,7 +32,7 @@ Status da Cama:
 
 <h3 id="mensagem"></h3>
 
- <script>
+<script>
 function alterarCama() {
 
 let id = document.getElementById("id").value;
@@ -42,14 +40,12 @@ let id_quarto = document.getElementById("id_quarto").value;
 let banheiro = document.getElementById("banheiro").value;
 let status = document.getElementById("status").value;
 
-let xhr = new XMLHttpRequest();
-
 xhr.onreadystatechange = function() {
 
 if (xhr.readyState == 4 && xhr.status == 200) {
 
- document.getElementById("mensagem").innerText =
- xhr.responseText;
+document.getElementById("mensagem").innerText =
+xhr.responseText;
 
 document.getElementById("formulario").reset();
 }
@@ -59,7 +55,6 @@ xhr.open("POST", "alterar_camas.php", true);
 xhr.send(dados);
 }
 </script>
-
 <br><a href="criar_camas.html">Voltar</a>
 
 </body>
