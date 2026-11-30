@@ -37,14 +37,6 @@ let status = document.getElementById("status").value;
 
 let url = "criar_camas.php";
 
-let dados = new FormData();
-
-dados.append("id_quarto", id_quarto);
-dados.append("banheiro", banheiro);
-dados.append("status", status);
-
-let xhr = new XMLHttpRequest();
-
 xhr.onreadystatechange = function() {
 
 if (xhr.readyState == 4 && xhr.status == 200) {
