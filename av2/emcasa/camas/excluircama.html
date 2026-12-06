@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Excluir Camas</title>
+</head>
+<body>
+
+<h1><center>Excluir Camas</center></h1>
+
+<form id="formulario">
+
+ID da Cama:
+<input type="number" id="id" required><br><br>
+
+<button type="button" onclick="excluirCama()">Excluir</button>
+
+</form>
+
+<h3 id="mensagem"></h3>
+
+<script>
+function excluirCama() {
+
+let id = document.getElementById("id").value;
+
+let dados = new URLSearchParams();
+dados.append("id", id);
+
+let xhr = new XMLHttpRequest();
+
+xhr.onreadystatechange = function() {
+
+if (xhr.readyState == 4 && xhr.status == 200) {
+
+document.getElementById("mensagem").innerText =
+xhr.responseText;
+
+document.getElementById("formulario").reset();
+
+}
+};
+
+xhr.open("POST", "excluircama.php", true);
+xhr.send(dados);
+
+}
+</script>
+
+<br><a href="incluircama.html">Voltar</a>
+
+</body>
+</html>
